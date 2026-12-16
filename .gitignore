@@ -34,8 +34,8 @@
 *.pdfsync
 
 # Build directories
-*.pdf
-!resources/*.pdf
+# *.pdf
+/main.pdf
 *.ps
 
 # Index files
@@ -87,4 +87,4 @@ Thumbs.db
 .aux/
 *.mmz
 *.mmz.log
-target/
+# target/

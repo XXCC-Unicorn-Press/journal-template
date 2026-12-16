@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: sync-svg-to-pdf
+        name: Export Inkscape SVG files to PDF
+        files: ^figures/inkscape/.*\.(svg|pdf)$
+        language: script
+        entry: ./figures/inkscape/export.sh
+        pass_filenames: true
+      - id: sync-resources-svg
+        name: Export resource SVG files to PDF and PNG
+        files: ^resources/.*\.svg$
+        language: script
+        entry: ./resources/export.sh
+        pass_filenames: false
+      - id: check-pdf
+        name: Check if target PDFs exist and are up to date
+        files: \.(tex|bib|cls|sty|svg|jpg|jpeg|png|pdf)$
+        language: python
+        entry: python3 ./check.py
+        pass_filenames: false

@@ -20,7 +20,7 @@ sync-template init gh:XXCC-Unicorn-Press/journal-template <dir>
 git clone --depth 1 https://github.com/XXCC-Unicorn-Press/journal-template.git <dir>
 \end{tcblisting}
 \end{itemize}
-After creating the project, run \verb|./build.sh| to verify that both \filebox{target/print.pdf} and \filebox{target/online.pdf} compile cleanly.
+After creating the project, run \verb|pre-commit install| once to activate the local Git hooks, then run \verb|./build.sh| to verify that both \filebox{target/print.pdf} and \filebox{target/online.pdf} compile cleanly.
 
 \section{Migrate content from an article project}
 \label{sec:migrate-content}
@@ -76,9 +76,10 @@ You may add further frontmatter pages (such as a preface or editorial note) and 
 \begin{kaobox}[Publication Checklist]
   \RaggedRight
   \begin{itemize}[leftmargin=1.2em]
+    \item Activated local hooks once with \verb|pre-commit install|.
     \item Updated all journal and article metadata in \filebox{preamble/meta.tex}.
-    \item Updated \filebox{resources/frontcover.svg} and ran \custommacro{./resources/export.sh}.
-    \item Built both editions with \verb|./build.sh| and inspected \filebox{target/print.pdf} and \filebox{target/online.pdf}.
-    \item Pushed to \texttt{main} so GitHub Actions deploys \dirbox{target/} to GitHub Pages.
+    \item Updated \filebox{resources/frontcover.svg} (exported automatically via \filebox{./resources/export.sh} or \texttt{pre-commit}).
+    \item Built both editions with \verb|./build.sh|, inspected \filebox{target/print.pdf} and \filebox{target/online.pdf}, and committed \dirbox{target/}.
+    \item Pushed to \texttt{main} so GitHub Actions deploys the committed \dirbox{target/} artifacts to GitHub Pages.
   \end{itemize}
 \end{kaobox}

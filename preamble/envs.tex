@@ -59,6 +59,7 @@
   headpunct     = {.},
   postheadspace = 0.5em,
   bodyfont      = \normalfont,
+  qed           = {$\lozenge$},
   spaceabove    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
   spacebelow    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
 }
@@ -66,30 +67,48 @@
 %% Create a theorem environment (numbered per chapter, sharing the theorem counter)
 %%   #1 - environment name
 %%   #2 - display title
-%%   #3 - (optional) ending QED symbol (default: empty)
+%%   #3 - (optional) override ending QED symbol (default: inherit from style)
 %%   #4 - (optional) singular lowercase reference name (default: \MakeLowercase{#2})
 %%   #5 - (optional) plural lowercase reference name (default: #4s)
 %%   #6 - (optional) singular capitalized reference name (default: #2)
 %%   #7 - (optional) plural capitalized reference name (default: #6s)
 \NewDocumentCommand{\newtheoremalias}{m m O{} O{\MakeLowercase{#2}} O{#4s} O{#2} O{#6s}}{%
-  \ifcsname c@theorem\endcsname
-    \newkeytheorem{#1}[
-      sibling = theorem,
-      title   = {#2},
-      qed     = {#3},
+  \IfBlankTF{#3}{%
+    \ifcsname c@theorem\endcsname
+      \newkeytheorem{#1}[
+        sibling = theorem,
+        title   = {#2},
+      ]%
+    \else
+      \newkeytheorem{#1}[
+        parent = chapter,
+        title  = {#2},
+      ]%
+    \fi
+    \newkeytheorem{#1*}[
+      title    = {#2},
+      numbered = no,
     ]%
-  \else
-    \newkeytheorem{#1}[
-      parent = chapter,
-      title  = {#2},
-      qed    = {#3},
+  }{%
+    \ifcsname c@theorem\endcsname
+      \newkeytheorem{#1}[
+        sibling = theorem,
+        title   = {#2},
+        qed     = {#3},
+      ]%
+    \else
+      \newkeytheorem{#1}[
+        parent = chapter,
+        title  = {#2},
+        qed    = {#3},
+      ]%
+    \fi
+    \newkeytheorem{#1*}[
+      title    = {#2},
+      numbered = no,
+      qed      = {#3},
     ]%
-  \fi
-  \newkeytheorem{#1*}[
-    title    = {#2},
-    numbered = no,
-    qed      = {#3},
-  ]%
+  }%
   \zcRefTypeSetup{#1}{
     name-sg = {#4},
     name-pl = {#5},
@@ -110,9 +129,8 @@
 
 \theoremstyle{kao-remark}
 \newtheoremalias{example}{Example}
-\newtheoremalias{remark}{Remark}[$\lrcorner$]
+\newtheoremalias{remark}{Remark}
 \newtheoremalias{question}{Question}
-\newtheoremalias{acknowledgement}{Acknowledgement}
 
 %% Align proof heading with KOMA-Script disposition font
 \patchcmd{\proof}{\itshape}{\usekomafont{disposition}\mdseries\itshape}{}{}

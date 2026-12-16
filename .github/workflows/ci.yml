@@ -1,4 +1,4 @@
-name: Build and Deploy to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -14,13 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Build LaTeX Document
-        uses: xu-cheng/texlive-action@v3
-        with:
-          os: debian # use debian-based TeX Live image for better compatibility with apt-get
-          run: |
-            chmod +x ./build.sh
-            ./build.sh
+      - name: Verify target files
+        run: |
+          if [ ! -f "target/print.pdf" ] || [ ! -f "target/online.pdf" ]; then
+            echo "Error: target/print.pdf or target/online.pdf not found. Please run ./build.sh and commit target/ to the repository."
+            exit 1
+          fi
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3

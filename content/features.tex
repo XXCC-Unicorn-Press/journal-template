@@ -57,7 +57,7 @@ This layout supports several scholarly devices:
 \section{Theorems, callouts, and cross-references}
 \label{sec:theorems-and-callouts}
 
-Major mathematical statements (\texttt{theorem}, \texttt{lemma}, \texttt{proposition}, \texttt{corollary}) and definitions (\texttt{definition}) use understated left-accented tinted frames via \package{keytheorems} and \package{tcolorbox}, while examples and remarks remain unboxed for visual contrast.
+Major mathematical statements (\texttt{theorem}, \texttt{lemma}, \texttt{proposition}, \texttt{corollary}) and definitions (\texttt{definition}) use understated left-accented tinted frames via \package{keytheorems} and \package{tcolorbox}, while unboxed upright environments (\texttt{example}, \texttt{remark}, and \texttt{question}) terminate with a lozenge ($\lozenge$) for visual contrast.
 
 \begin{theorem}[Spectral Stability]
 \label{thm:spectral-stability}
@@ -80,9 +80,14 @@ Major mathematical statements (\texttt{theorem}, \texttt{lemma}, \texttt{proposi
 \section{Cover design, CI, and synchronization}
 \label{sec:cover-ci-sync}
 
-Covers are designed in Inkscape under \dirbox{resources/}.
-Export \filebox{.svg} sources to both vector \filebox{.pdf} files (embedded in \filebox{online.pdf}) and 512\,DPI \filebox{.png} assets (for web distribution) using \custommacro{./resources/export.sh} before committing, since GitHub Actions does not run Inkscape.
-Pushing to \texttt{main} triggers \filebox{.github/workflows/ci.yml}, which runs \filebox{./build.sh} and publishes \dirbox{target/} to GitHub Pages at \url{\docpublisherwebsite/<repo-name>}.
+Covers are designed in Inkscape under \dirbox{resources/}, and local \texttt{pre-commit} hooks (\filebox{.pre-commit-config.yaml}) keep all derived PDFs synchronized before each commit:
+\begin{itemize}
+  \item \texttt{sync-svg-to-pdf}: runs \custommacro{./figures/inkscape/export.sh} for any modified \filebox{.svg} figures under \dirbox{figures/inkscape/}.
+  \item \texttt{sync-resources-svg}: runs \custommacro{./resources/export.sh} to regenerate vector \filebox{.pdf} and 512\,DPI \filebox{.png} cover/logo assets when \dirbox{resources/} \filebox{.svg} sources change.
+  \item \texttt{check-pdf}: runs \filebox{check.py} to verify that \filebox{target/print.pdf} and \filebox{target/online.pdf} exist and are newer than all source files.
+\end{itemize}
+All compilation happens locally via \filebox{./build.sh}, and \dirbox{target/} is committed to the repository.
+Pushing to \texttt{main} triggers \filebox{.github/workflows/ci.yml}, which verifies \filebox{target/print.pdf} and \filebox{target/online.pdf} are present and deploys \dirbox{target/} directly to GitHub Pages at \url{\docpublisherwebsite/<repo-name>} without running \TeX\ Live or Inkscape in CI.
 
 To pull upstream template improvements into an existing issue repository without overwriting your manuscript, use \texttt{sync-template}.\sidenote{See \url{https://github.com/XXCC-Unicorn-Press/sync-template}.}
 The \filebox{.syncignore} file protects the following user paths during synchronization:
