@@ -32,10 +32,24 @@
   \printbibliography[heading=bibintoclabel, title=References]%
 }
 
-%% Kaobook-style margin citation helper
+%% Kaobook-style margin citation helper (supports single or comma-separated keys)
+\makeatletter
+\newbool{kaosidecite@first}
+\newcommand*{\kaosidecite@entry}[1]{%
+  \ifbool{kaosidecite@first}{%
+    \boolfalse{kaosidecite@first}%
+  }{%
+    \par\vspace{0.3\baselineskip}%
+  }%
+  \cite{#1}~\citeauthor{#1} (\citeyear{#1}), \emph{\citetitle{#1}}.%
+}
 \NewDocumentCommand{\sidecite}{O{} O{0pt} m}{%
   \IfBlankTF{#1}{\cite{#3}}{\cite[#1]{#3}}%
   \ifkaowidelayout\else
-    \kaomarginnote[#2]{\cite{#3}~\citeauthor{#3} (\citeyear{#3}), \emph{\citetitle{#3}}.}%
+    \kaomarginnote[#2]{%
+      \booltrue{kaosidecite@first}%
+      \forcsvlist{\kaosidecite@entry}{#3}%
+    }%
   \fi
 }
+\makeatother

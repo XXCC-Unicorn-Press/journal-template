@@ -1,5 +1,4 @@
-%% Encoding, language, typography, and academic color palette
-\usepackage[T1]{fontenc}
+%% Language, typography, and academic color palette
 \usepackage[english]{babel}
 \usepackage{csquotes}
 \usepackage{microtype}
@@ -225,8 +224,10 @@
 \makeatletter
 \renewcommand*{\chapterlinesformat}[3]{%
   \begin{autoadjustwidth}{}{-\@sidenotes@extrawidth}%
-    \noindent\textcolor{LinkColor!75}{\rule{\linewidth}{0.8pt}}\par\nobreak
-    \vspace{0.55\baselineskip}%
+    \ifstrempty{#2}{}{%
+      \noindent\textcolor{LinkColor!75}{\rule{\linewidth}{0.8pt}}\par\nobreak
+      \vspace{0.55\baselineskip}%
+    }%
     \ifkaowidelayout
       \ifstrempty{#2}{}{%
         {\normalfont\sffamily\footnotesize\bfseries\color{LinkColor}\MakeUppercase{Chapter~#2}}\par\nobreak

@@ -35,6 +35,7 @@
 
 # Build directories
 *.pdf
+!resources/*.pdf
 *.ps
 
 # Index files

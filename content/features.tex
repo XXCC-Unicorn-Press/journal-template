@@ -28,7 +28,7 @@ The build pipeline produces two distinct editions from the same source files, sh
   \centering
   \caption{Comparison of the Print and Online journal editions.}
   \label{tab:formats}
-  \begin{tabular}{@{}l p{0.37\linewidth} p{0.37\linewidth}@{}}
+  \begin{tabular}{@{}l L{0.38\linewidth} L{0.36\linewidth}@{}}
     \toprule
     \textbf{Property} & \textbf{Print (\filebox{target/print.pdf})} & \textbf{Online (\filebox{target/online.pdf})} \\
     \midrule
@@ -81,7 +81,7 @@ Major mathematical statements (\texttt{theorem}, \texttt{lemma}, \texttt{proposi
 \label{sec:cover-ci-sync}
 
 Covers are designed in Inkscape under \dirbox{resources/}.
-Export \filebox{.svg} sources to 512\,DPI \filebox{.png} assets using \custommacro{./resources/export.sh} before committing, since GitHub Actions does not run Inkscape.
+Export \filebox{.svg} sources to both vector \filebox{.pdf} files (embedded in \filebox{online.pdf}) and 512\,DPI \filebox{.png} assets (for web distribution) using \custommacro{./resources/export.sh} before committing, since GitHub Actions does not run Inkscape.
 Pushing to \texttt{main} triggers \filebox{.github/workflows/ci.yml}, which runs \filebox{./build.sh} and publishes \dirbox{target/} to GitHub Pages at \url{\docpublisherwebsite/<repo-name>}.
 
 To pull upstream template improvements into an existing issue repository without overwriting your manuscript, use \texttt{sync-template}.\sidenote{See \url{https://github.com/XXCC-Unicorn-Press/sync-template}.}

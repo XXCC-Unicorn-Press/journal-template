@@ -24,7 +24,7 @@
 \begin{document}
 
 \ifdefined\ONLINEVERSION
-  \includepdf[fitpaper=true]{frontcover.png}
+  \includepdf[fitpaper=true]{frontcover.pdf}
 \fi
 
 \frontmatter
@@ -45,10 +45,10 @@
 \pagelayout{wide}
 \nocite{*}
 \references
-\include{backmatter/author-info}
+\input{backmatter/author-info}
 
 \ifdefined\ONLINEVERSION
-  \includepdf[fitpaper=true]{backcover.png}
+  \includepdf[fitpaper=true]{backcover.pdf}
 \fi
 
 \end{document}
