@@ -1,13 +1,17 @@
 \chapternotnumbered{Introduction}
 
-\textbf{\docjournal} is a journal dedicated to publishing articles written by Xiayu Tan and Yifei Fan.
-It is published by \textbf{\docpublisher}, which can be visited on the website \url{\docpublisherwebsite}.
-You can also scan the QR code below to access the journal's website directly.
+\textbf{\docjournal} is an academic journal dedicated to publishing articles written by Xiayu Tan and Yifei Fan.
+It is published by \textbf{\docpublisher}, and all published issues are available online at \url{\docpublisherwebsite}.
 
-\begin{figure}[!ht]
-  \includegraphics[width=0.25\textwidth]{qr-code.png}
-\end{figure}
+\begin{marginfigure}
+  \centering
+  \includegraphics[width=0.75\linewidth]{qr-code.png}
+  \caption{Scan to visit \docpublisher.}
+  \label{fig:qr-code}
+\end{marginfigure}
 
-This document is a template for turning a written article into a journal issue, which can be used for both print and online versions.
-You can find the source code of this template at \cite{journal-template}.
-It is compatible with the template in \cite{article-template}, which is a general-purpose template for writing articles.
+This document serves as both the live specification and the default output of \cite{journal-template}, a monograph-journal template for turning a standalone article into a complete journal issue suitable for both print binding and online reading.
+Its preamble, typography, math helpers, and citation rules are directly aligned with \sidecite{article-template}, allowing manuscripts drafted as standalone articles to be promoted into journal issues with minimal structural changes.
+
+Built on KOMA-Script (\texttt{scrbook})~\cite{koma-script} and inspired by the scholarly book aesthetic of \texttt{kaobook}~\cite{kaobook}, the template adopts a generous outer margin for sidenotes, margin figures, and per-chapter tables of contents.\sidenote{Marginalia are managed by \package{sidenotes} and \package{marginfix}, which automatically prevent vertical collisions between adjacent notes.}
+Meanwhile, frontmatter, tables of contents, and references automatically switch to a full-width grid so every part of the issue enjoys balanced proportions.

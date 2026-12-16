@@ -1,0 +1,15 @@
+\addchap{Abstract}
+
+This monograph issue presents the upgraded \texttt{journal-template} of \textbf{\docpublisher}, designed for turning standalone academic articles into publication-ready journal issues for both print and online distribution.
+Built on KOMA-Script (\texttt{scrbook}) and inspired by the scholarly typography of \texttt{kaobook}, the template pairs classic 11\,pt Palatino (\texttt{newpx}) prose and mathematics with Cabin sans-serif headings, a dynamic wide/margin page grid, collision-free marginalia (numbered sidenotes, margin figures, and per-chapter margin tables of contents), and understated theorem environments.
+All preamble modules, math helpers, bibliography settings, and cross-referencing macros are aligned with \texttt{article-template} so authors can migrate manuscripts into a complete journal issue with minimal effort.
+
+\ifdefined\docmsc
+  \vspace{1.2\baselineskip}
+  \noindent\textbf{\textsf{2020 Mathematics Subject Classification.}}~\docmsc.
+\fi
+
+\ifdefined\dockeywords
+  \vspace{0.4\baselineskip}
+  \noindent\textbf{\textsf{Keywords.}}~\dockeywords.
+\fi

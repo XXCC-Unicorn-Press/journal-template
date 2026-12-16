@@ -1,0 +1,23 @@
+\vspace{2\baselineskip}
+\noindent\textcolor{RuleColor}{\rule{\linewidth}{0.4pt}}
+\vspace{0.8\baselineskip}
+
+\begingroup
+  \setlength{\parindent}{0pt}
+  \small
+  \color{black!85}
+  {\normalfont\sffamily\footnotesize\bfseries\color{MutedText}\MakeUppercase{Author Information}}\par
+  \vspace{0.5\baselineskip}
+  \textbf{\docauthor}\par
+  \ifdefined\docauthoraffiliation
+    \docauthoraffiliation\par
+  \fi
+  \ifdefined\docauthoremail
+    \textit{Email:} \href{mailto:\docauthoremail}{\texttt{\docauthoremail}}\par
+  \fi
+  \ifdefined\docauthororcid
+    \textit{ORCID:} \href{https://orcid.org/\docauthororcid}{\texttt{\docauthororcid}}\par
+  \fi
+  \textit{Journal Website:} \urlOrig{\docpublisherwebsite}\par
+\endgroup
+\label{LastPage}

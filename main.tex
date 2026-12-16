@@ -1,10 +1,19 @@
 % \def\ONLINEVERSION{1}
 
 \ifdefined\ONLINEVERSION
-  \PassOptionsToClass{oneside}{book}
+  \PassOptionsToClass{twoside=false, open=any}{scrbook}
+\else
+  \PassOptionsToClass{twoside=true, open=right, cleardoublepage=empty}{scrbook}
 \fi
 
-\documentclass[11pt, a4paper]{book}
+\documentclass[
+  a4paper,
+  11pt,
+  parskip=half,
+  bibliography=totoc,
+  numbers=noenddot,
+  headings=optiontoheadandtoc,
+]{scrbook}
 
 \input{preamble/main}
 
@@ -15,14 +24,17 @@
 \begin{document}
 
 \ifdefined\ONLINEVERSION
-  \includepdf{frontcover.png}
+  \includepdf[fitpaper=true]{frontcover.png}
 \fi
 
+\frontmatter
+\pagelayout{wide}
 \include{frontmatter/title}
 \include{frontmatter/copyright}
-
-\frontmatter
+\include{frontmatter/abstract}
 \makecontents
+
+\pagelayout{margin}
 \include{content/introduction}
 
 \mainmatter
@@ -30,13 +42,13 @@
 \include{content/usage}
 
 \backmatter
+\pagelayout{wide}
 \nocite{*}
-\printbibliography[heading=bibintoc]
-
-\label{LastPage}
+\references
+\include{backmatter/author-info}
 
 \ifdefined\ONLINEVERSION
-  \includepdf{backcover.png}
+  \includepdf[fitpaper=true]{backcover.png}
 \fi
 
 \end{document}

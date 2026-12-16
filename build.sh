@@ -4,12 +4,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-# Ensure the target directory exists
+# Ensure auxiliary and target directories exist
+mkdir -p .aux/memoize
 TARGET_DIR="target"
 mkdir -p "$TARGET_DIR"
 rm -rf "$TARGET_DIR"/*
 
-# Export resouces
+# Export resources
 cp resources/logo.png "$TARGET_DIR/logo.png"
 cp resources/frontcover.png "$TARGET_DIR/frontcover.png"
 cp resources/backcover.png "$TARGET_DIR/backcover.png"

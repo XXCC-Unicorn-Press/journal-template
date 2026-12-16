@@ -1,69 +1,84 @@
 \chapter{Usage}
 \label{chap:usage}
+\margintoc
+
+\chapterabstract{%
+  Step-by-step instructions for creating a new journal issue project, migrating an article from \texttt{article-template}, configuring journal metadata, and publishing the final PDFs.%
+}
 
 \section{Create the project}
+\label{sec:create-project}
 
-There are two ways to create a journal issue project:
+There are two ways to initialize a new journal issue project:
 \begin{itemize}
-  \item Create a GitHub repository with template \href{https://github.com/XXCC-Unicorn-Press/journal-template}{\texttt{XXCC-Unicorn-Press/journal-template}} and clone the repository to your local machine.
-  \item Run \verb|git clone --depth 1 <repository-url>| to clone this repository to your local machine.
+  \item Use \texttt{sync-template}:
+\begin{tcblisting}{listing only, sharp corners, boxrule=0.5pt, colback=white, listing options={basicstyle=\ttfamily\footnotesize, breaklines=true}}
+sync-template init gh:XXCC-Unicorn-Press/journal-template <dir>
+\end{tcblisting}
+  \item Or clone directly from GitHub:
+\begin{tcblisting}{listing only, sharp corners, boxrule=0.5pt, colback=white, listing options={basicstyle=\ttfamily\footnotesize, breaklines=true}}
+git clone --depth 1 https://github.com/XXCC-Unicorn-Press/journal-template.git <dir>
+\end{tcblisting}
 \end{itemize}
+After creating the project, run \verb|./build.sh| to verify that both \filebox{target/print.pdf} and \filebox{target/online.pdf} compile cleanly.
 
-After creating the project, run \verb|./build.sh| to build the journal issue. The output files will be saved in the \verb|target/| directory.
+\section{Migrate content from an article project}
+\label{sec:migrate-content}
 
-\section{Migrate content from article projects}
-
-Copy the following files from your article project to the journal issue project:
+Copy the following items from your \cite{article-template} project into the journal repository:
 \begin{center}
-  \texttt{content/}
-    \hspace{1em}
-  \texttt{figures/}
-    \hspace{1em}
-  \texttt{preamble/custom.tex}
-    \hspace{1em}
-  \texttt{references.bib}
+  \dirbox{content/} \quad \dirbox{figures/} \quad \filebox{preamble/custom.tex} \quad \filebox{references.bib}
 \end{center}
+Next, update \filebox{main.tex} to include your content chapters under \macro{\frontmatter} or \macro{\mainmatter}, and promote heading levels (converting \macro{\section} to \macro{\chapter}, \macro{\subsection} to \macro{\section}, and updating corresponding labels).
 
-Then modify \texttt{main.tex} to include the content files. You should place front matter files (e.g., introduction) to after \verb|\frontmatter| and main content files (e.g., features) to after \verb|\mainmatter|.
+\begin{kaobox}[AI Migration Prompt]
+  \small
+  I am migrating an article project into a \texttt{journal-template} issue. The source files are in \dirbox{content/}.
+  Please promote heading levels throughout the project (\verb|\section| $\to$ \verb|\chapter|, \verb|\subsection| $\to$ \verb|\section|, and so on), updating structuring commands, labels (\texttt{sec:} $\to$ \texttt{chap:}), and prose references context-awarely without altering mathematical terms (e.g., ``section of a bundle'') or citation arguments.
+\end{kaobox}
 
-Finally, promote the title levels in the content files, like ``\verb|\section|'' to ``\verb|\chapter|''.
-This can be done by giving the following prompt to an AI assistant:
+\section{Modify journal and article metadata}
+\label{sec:modify-metadata}
 
-\begin{quotation}
-  \vspace{-3em}
-  \setlength{\parskip}{0.5em}
-  \setlength{\parindent}{0em}
-  \small\noindent
+Edit \filebox{preamble/meta.tex} to configure the issue title, author, editorial history, identifiers, and subject classification (see \Cref{tab:journal-metadata}).
+Then update \filebox{resources/frontcover.svg} with the matching volume, issue, and title, and run \custommacro{./resources/export.sh}.
 
-  I am migrating an article project into a journal issue. The source files are located in the \texttt{content/} directory. 
+\begin{table*}[!ht]
+  \centering
+  \caption{Metadata macros in \filebox{preamble/meta.tex}.}
+  \label{tab:journal-metadata}
+  \begin{tabular}{@{}lp{0.44\linewidth}@{}}
+    \toprule
+    \textbf{Macro} & \textbf{Purpose} \\
+    \midrule
+    \verb|\doctitle|, \verb|\doctitlestring| & Display title and plain-text PDF metadata title \\
+    \verb|\docsubtitle|, \verb|\docsubject| & Optional subtitle and monograph/article type kicker \\
+    \verb|\docauthor|, \verb|\docauthoraffiliation| & Author name and institutional affiliation \\
+    \verb|\docauthoremail|, \verb|\docauthororcid| & Optional author email and ORCID shown in backmatter \\
+    \verb|\docjournal|, \verb|\doceditor| & Journal name and handling editor \\
+    \verb|\docvolume|, \verb|\docissue|, \verb|\docmonth|, \verb|\docyear| & Volume, issue, publication month, and year \\
+    \verb|\docreceived|, \verb|\docaccepted|, \verb|\docpublished| & Optional editorial history dates on the title page \\
+    \verb|\docissnprint|, \verb|\docissnonline|, \verb|\docdoiprefix| & Print/Online ISSN and DOI prefix (or full \verb|\docdoi|) \\
+    \verb|\docmsc|, \verb|\dockeywords| & 2020 MSC codes and keywords for the abstract \& imprint \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
 
-  I need to promote the heading levels throughout the project (e.g., converting \verb|\section| to \verb|\chapter|, \verb|\subsection| to \verb|\section|, and so on). This adjustment should apply to all relevant occurrences, including but not limited to:
+\section{Customize frontmatter and backmatter}
+\label{sec:customize-front-back}
 
-  \textbf{Structuring commands}: \verb|\section|, \verb|\subsection|, etc. \\  
-  \textbf{Cross-references}: Labels (e.g., \verb|\label{sec:...}|), references (e.g., \verb|\ref{sec:...}|), and related plain text (e.g., ``the previous section'').
-
-  \textbf{Important:} Please ensure these changes are context-aware. Do not modify ``section'' when it refers to different mathematical or logical concepts (e.g., ``section of a fibration'') or when it appears within citation arguments (e.g., \verb|\cite[section 1.2]{...}|).
-\end{quotation}
-
-\section{Modify the metadata}
-
-Modify the metadata in \texttt{preamble/metadata.tex}, including the journal title, volume number, issue number, publication date, and so on.
-Update the front cover \texttt{resources/frontcover.svg} with the correct volume and issue numbers.
-\textbf{Remember} to run \verb|./resources/export.sh| to export the covers from \verb|.svg| format to \verb|.png| format, which is the format used in the journal issue.
-
-In addition, you may add some extra pages, like dedication, editorial, and so on.
-Put those files in the \texttt{frontmatter/} directory and \verb|\include| them in \texttt{main.tex} after \verb|\frontmatter|.
+The \dirbox{frontmatter/} directory contains \filebox{title.tex}, \filebox{copyright.tex}, and \filebox{abstract.tex} (typeset in \texttt{wide} layout), while \dirbox{backmatter/} provides \filebox{author-info.tex}.
+You may add further frontmatter pages (such as a preface or editorial note) and \macro{\include} them in \filebox{main.tex} before switching to \verb|\pagelayout{margin}|.
 
 \section{Publish the journal issue}
+\label{sec:publish-issue}
 
-Before you publish the journal issue, please follow the checklist below to make sure everything is ready:
-\begin{itemize}
-  \item Have you updated the metadata in \verb|preamble/metadata.tex|?
-  \item Have you updated the front cover with the correct volume and issue numbers?
-  \item Have you run \verb|./resources/export.sh| to export the covers?
-  \item Have you built the journal issue by running \verb|./build.sh|?
-  \item Have you checked the output files in the \verb|target/| directory?
-\end{itemize}
-
-After you have checked everything, push the changes to the \verb|main| branch to publish the journal issue onto GitHub Pages.
-Then you can update the website of the publisher to include the new journal issue.
+\begin{kaobox}[Publication Checklist]
+  \RaggedRight
+  \begin{itemize}[leftmargin=1.2em]
+    \item Updated all journal and article metadata in \filebox{preamble/meta.tex}.
+    \item Updated \filebox{resources/frontcover.svg} and ran \custommacro{./resources/export.sh}.
+    \item Built both editions with \verb|./build.sh| and inspected \filebox{target/print.pdf} and \filebox{target/online.pdf}.
+    \item Pushed to \texttt{main} so GitHub Actions deploys \dirbox{target/} to GitHub Pages.
+  \end{itemize}
+\end{kaobox}

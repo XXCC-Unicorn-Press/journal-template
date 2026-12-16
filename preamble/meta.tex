@@ -1,35 +1,46 @@
-%% Set up the meta data here.
+%% Set up the document and journal metadata here.
 
-% the title displayed on the title page
+% Title displayed on the title page
 \newcommand{\doctitle}{Journal Template}
 
-% the title written in the PDF metadata (pure text, no formatting)
+% Title written in the PDF metadata (pure text, no formatting)
 \newcommand{\doctitlestring}{Journal Template}
 
-% the author
-\newcommand{\docauthor}{Yifei Fan}
+% Optional subtitle and subject
+\newcommand{\docsubtitle}{A KOMA-Script and \texttt{kaobook}-Inspired Academic Journal Template}
+\newcommand{\docsubject}{Monograph Issue}
 
-% the publisher
+% Optional short running title (defaults to \doctitlestring if omitted)
+% \newcommand{\docrunningtitle}{Journal Template}
+
+% Author information
+\newcommand{\docauthor}{Yifei Fan}
+\newcommand{\docauthoraffiliation}{XXCC Unicorn Press, Editorial Office}
+\newcommand{\docauthoremail}{editorial@xxcc-unicorn-press.org}
+\newcommand{\docauthororcid}{0000-0000-0000-0000}
+
+% Publisher information
 \newcommand{\docpublisher}{XXCC Unicorn Press}
 \newcommand{\docpublisheraddress}{The Warm Unicorn House, X-X Road, C-C District}
 \newcommand{\docpublisherwebsite}{https://xxcc-unicorn-press.github.io}
 
-% the journal name
+% Journal information
 \newcommand{\docjournal}{Journal of XXCC Unicorn}
-
-% the date of publication
-\newcommand{\docyear}{2026}
-
-% the editor
 \newcommand{\doceditor}{Yifei Fan}
-
-% the volume and issue number
 \newcommand{\docvolume}{1}
 \newcommand{\docissue}{1}
+\newcommand{\docmonth}{April}
+\newcommand{\docyear}{2026}
 
-% the ISSN number
+% Editorial history (optional)
+\newcommand{\docreceived}{January 15, 2026}
+\newcommand{\docaccepted}{March 20, 2026}
+\newcommand{\docpublished}{April 10, 2026}
+
+% Identifiers and classification
 \newcommand{\docissnprint}{0520-1314}
 \newcommand{\docissnonline}{0520-1314}
-
-% the DOI prefix
 \newcommand{\docdoiprefix}{520.1314}
+% \newcommand{\docdoi}{10.520.1314/1.1} % Defaults to 10.\docdoiprefix/\docvolume.\docissue
+\newcommand{\docmsc}{00A05, 68U15}
+\newcommand{\dockeywords}{academic publishing, \LaTeX, KOMA-Script, \texttt{kaobook}, monograph journal}

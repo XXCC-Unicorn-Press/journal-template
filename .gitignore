@@ -82,5 +82,8 @@
 ehthumbs.db
 Thumbs.db
 
-## Targets
+## Targets and auxiliary directories
+.aux/
+*.mmz
+*.mmz.log
 target/

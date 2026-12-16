@@ -1,0 +1,21 @@
+%% TikZ, quiver commutative diagrams, and memoize caching.
+%% Comment out `\input{preamble/tikz.tex}` in `preamble/main.tex` if unused.
+\usepackage{tikz}
+\usepackage{quiver}
+
+%% Cache TikZ and tikzcd diagrams with memoize using pure-TeX extraction
+%% (no external Perl PDF::API2 or Python pdfrw dependency required).
+%% Extraction is deferred to begindocument/before so .fmt precompilation works cleanly.
+\usepackage[extract=no]{memoize}
+\mmzset{
+  prefix=memoize/,
+  auto={tikzcd}{memoize, verbatim},
+  auto={tcb@drawing}{nomemoize},
+  tex extraction options={%
+    -halt-on-error
+    -interaction=batchmode
+    -output-directory=.aux
+    -jobname "\externbasepath"
+  },
+}
+\AddToHook{begindocument/before}{\mmzset{extract/tex}}

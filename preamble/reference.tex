@@ -1,119 +1,33 @@
-%% Set up cross-referencing and hyperlinks.
+%% Understated academic hyperlink colors (provided if not already set in layout.tex)
+\providecolor{LinkColor}{HTML}{1A4B7C}
+\providecolor{CiteColor}{HTML}{1F6F54}
+\providecolor{UrlColor}{HTML}{7A2E3A}
+
+%% Hyperlinks and PDF metadata
 \usepackage{hyperref}
+\hypersetup{
+  colorlinks          = true,
+  linkcolor           = LinkColor,
+  citecolor           = CiteColor,
+  urlcolor            = UrlColor,
+  bookmarksnumbered   = true,
+  bookmarksopen       = true,
+  bookmarksopenlevel  = 2,
+  pdfdisplaydoctitle  = true,
+  pdftitle            = {\doctitlestring},
+  pdfauthor           = {\docauthor},
+}
+\usepackage{bookmark}
+
+%% Backward-compatible aliases for unstyled links
+\NewCommandCopy{\urlOrig}{\url}
+\NewCommandCopy{\hrefOrig}{\href}
+
+%% Clever cross-referencing via zref-clever
 \usepackage{zref-titleref}
 \usepackage{zref-clever}
 \zcsetup{noabbrev}
-\hypersetup{
-  linktoc = all,
-  colorlinks = true,
-  citecolor = black,
-  linkcolor = black,
-  urlcolor = [rgb]{0.82,0.25,0.08},
-  pdfborder = {0 0 0},
-  pdflinkmargin = 1.0pt,
-  pdfdisplaydoctitle,
-  pdftitle = {\doctitlestring},
-  pdfauthor = {\docauthor},
-}
 
-%% Set up cross-referencing style.
-\usepackage[most]{tcolorbox}
-
-% colors
-\definecolor{UrlColor}{RGB}{255,127,100}
-\definecolor{CiteColor}{RGB}{127,230,252}
-
-% styles for boxes
-\tcbset{
-  link/.style={
-    nobeforeafter, box align=base, boxsep=0em, before upper={\vphantom{]}},
-    left=0.15em, right=0.15em, top=0.25ex, bottom=0.05ex,
-    arc=0.1em, rounded corners=all, boxrule=0.3mm,
-    grow sidewards by=0.05em, enlarge bottom by=-0.05ex, enlarge top by=-0.4ex,
-  }
-}
-\tcbset{
-  refbox/.style ={colframe=black!30, colback=black!3, fontupper=\sffamily},
-  pagebox/.style={refbox, boxsep=0.1ex, bottom=0.25ex, fontupper=\ttfamily},
-  hrefbox/.style={colframe=black!10!UrlColor!70, colback=UrlColor!15},
-  citebox/.style={left=0em, right=0em, bottom=0.25ex, colframe=black!10!CiteColor!80, colback=CiteColor!20, fontupper=\ttfamily},
-}
-\NewTCBox{\refbox} {!O{}}{link,refbox, #1}
-\NewTCBox{\pagebox}{!O{}}{link,pagebox,#1}
-\NewTCBox{\hrefbox}{!O{}}{link,hrefbox,#1}
-\NewTCBox{\citebox}{!O{}}{link,citebox,#1}
-
-% save original commands
-\NewCommandCopy{\hrefOrig}{\href}
-\NewCommandCopy{\urlOrig}{\url}
-
-% link command with boxes
-\RenewDocumentCommand{\href}{O{} m m}{\hrefOrig{#2}{\hrefbox[#1]{#3}}}
-\RenewDocumentCommand{\url}{O{} m}{\href[#1]{#2}{\nolinkurl{#2}}}
-
-% cross-reference command with boxes
-\DeclareDocumentCommand{\Cref}{s m}{%
-  \IfBooleanTF{#1}
-    {% multiple references
-      \small\refbox{\zcref[S]{#2}}%
-    }
-    {% single reference
-      \hyperref[#2]{%
-          \small\refbox{%
-            \zcref*[S,noref]{#2}~\zcref*[S,noname]{#2}%
-          }% 
-        }%
-    }%
-}
-\DeclareDocumentCommand{\cref}{s m}{%
-  \IfBooleanTF{#1}
-    {% multiple references
-      \small\refbox{\zcref{#2}}%
-    }
-    {% single reference
-      \hyperref[#2]{%
-        \small\refbox{%
-          \zcref*[noref]{#2}~\zcref*[noname]{#2}%
-        }% 
-      }%
-    }
-}
-
-% cite command with boxes
-\DeclareOuterCiteDelims{cite}{}{}
-\renewbibmacro*{cite}{%
-  \printtext[bibhyperref]{%
-    \citebox{%
-      \lbrack%
-      \printfield{labelprefix}%
-      \printfield{labelnumber}%
-      \ifbool{bbx:subentry}{\printfield{entrysetcount}}{}%
-      \iffieldundef{postnote}{}{%
-        ,\hspace*{0.1em}%
-        {\sffamily\small\printfield{postnote}}%
-      }%
-      \rbrack%
-    }%
-  }%
-}
-\renewbibmacro*{postnote}{}
-\renewcommand*{\multicitedelim}{\space}
-
-% back-reference command with boxes
-\NewDocumentCommand{\pagelink}{O{} m}{\hyperlink{page.#2}{\pagebox[#1]{#2}}}
-\makeatletter
-\DeclareListFormat{pageref}{%
-  \ifnumless{\abx@pagerefstyle}{0}
-    {%
-      \usebibmacro{list:plain}%
-      \ifhyperref{\pagelink{#1}}{#1}%
-    }
-    {%
-      \ifnumequal{\value{listcount}}{1}
-        {\usebibmacro{pageref:init}}{}%
-      \usebibmacro{pageref:comp}{#1}%
-      \ifnumequal{\value{listcount}}{\value{liststop}}
-        {\usebibmacro{pageref:dump}}{}%
-    }%
-}
-\makeatother
+%% User-facing \cref and \Cref
+\NewDocumentCommand{\cref}{O{} m}{\zcref[#1]{#2}}
+\NewDocumentCommand{\Cref}{O{} m}{\zcref[S,#1]{#2}}

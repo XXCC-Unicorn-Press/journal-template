@@ -1,57 +1,92 @@
 \chapter{Features}
 \label{chap:features}
+\margintoc
 
-This template provides an out-of-box experience for turning a written article into a journal issue, which can be used for both print and online versions.
+\chapterabstract{%
+  This chapter outlines the architectural and typographic features of the template: seamless compatibility with \texttt{article-template}, dual print/online output, wide-margin \texttt{kaobook} marginalia, theorem callout boxes, and automated publishing.%
+}
 
-\section{Compatibility}
+This template provides an out-of-the-box workflow for transforming a standalone academic article into a complete, publication-ready monograph journal issue.
 
-This template is compatible with the template in \cite{article-template}.
-This means that you can write your article using \cite{article-template} and then directly copy and paste the content into this template.
-The only modification you need to make is to change the ``section'' commands to ``chapter'' commands.
+\section{Compatibility with \texttt{article-template}}
+\label{sec:compatibility}
 
-\section{Two formats}
-
-This template provides two formats for the journal issue: a print format and an online format.
-
-\begin{description}
-  \item[Print]
-    This format is designed for printing the journal issue.
-    It uses a two-sided layout, which means that the headers are different on odd and even pages, the margins are adjusted accordingly, and chapters start on odd pages.
-    The front and back covers are not included in the document, for the convenience of printing and binding.
-  
-  \item[Online]
-    This format is designed for online reading of the journal issue.
-    It uses a one-sided layout.
-    The front and back covers are directly included in the document.
-\end{description}
-
-You can run \verb|./build.sh| to build both formats, and the output files will be saved in the \verb|target/| directory.
-See \Cref{chap:usage} for more details on how to build the journal issue.
-
-\section{Cover design}
-
-The covers of the journal issue is designed with Inkscape, which is a free and open-source vector graphics editor.
-The source files of the covers are included in the \verb|resources/| directory, and you can modify them directly (e.g., update the volume and issue numbers).
-
-\verb|./resources/export.sh| is a script that can be used to export the covers from \verb|.svg| format to \verb|.png| format, which is the format used in the journal issue.
-This is because GitHub actions do not support Inkscape, so we cannot directly use the \verb|.svg| files in the journal issue.
-
-\section{GitHub actions}
-
-This template uses GitHub actions to automate the building and publishing of the journal issue.
-When you push changes to the \verb|main| branch, the GitHub action will automatically build both formats of the journal issue and publishes them onto GitHub Pages.
-The published journal issue can be accessed at \url{\docpublisherwebsite/<repo-name>}.
-
-\section{Synchronization with template updates}
-
-When the template repository is updated, you can use \verb|sync-template| CLI tool to synchronize the changes.
-See \url{https://github.com/XXCC-Unicorn-Press/sync-template} for more details on how to use this tool.
-The following files and directories will be ignored during the synchronization process, to avoid overwriting your content:
+\texttt{journal-template} shares its modular preamble architecture with \cite{article-template}, built on KOMA-Script (\texttt{scrbook} and \texttt{scrartcl}, respectively)~\cite{koma-script}:
 \begin{itemize}
-  \item \verb|content/|
-  \item \verb|figures/|
-  \item \verb|preamble/meta.tex|
-  \item \verb|preamble/custom.tex|
-  \item \verb|references.bib|
+  \item Identical typography: 11\,pt Palatino (\package{newpxtext}/\package{newpxmath}), humanist sans-serif headings (\package{cabin}), \package{eucal} calligraphic math, and \package{microtype} optical margin protrusion.
+  \item Shared modules in \dirbox{preamble/}: \filebox{math.tex}, \filebox{enumitem.tex}, \filebox{floats.tex}, \filebox{citation.tex}, \filebox{reference.tex}, \filebox{envs.tex}, \filebox{font.tex}, and \filebox{tikz.tex} (with \package{memoize} diagram caching).
+  \item Identical macro interface: \custommacro{\cref}/\custommacro{\Cref} via \package{zref-clever}, \custommacro{\DeclareOps}/\custommacro{\quotient} math helpers, and \package{biblatex} + \texttt{biber} citations.
 \end{itemize}
-You may need to resolve some merge conflicts manually, but most of the changes will be automatically merged by Git.
+As a result, content written in \cite{article-template} can be copied directly into this template; the only structural change is promoting \macro{\section} to \macro{\chapter} (see \Cref{chap:usage}).
+
+\section{Two publication formats}
+\label{sec:two-formats}
+
+The build pipeline produces two distinct editions from the same source files, sharing an identical 167\,mm horizontal visual grid so line breaks and float proportions remain consistent across editions (see \Cref{tab:formats}).
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Comparison of the Print and Online journal editions.}
+  \label{tab:formats}
+  \begin{tabular}{@{}l p{0.37\linewidth} p{0.37\linewidth}@{}}
+    \toprule
+    \textbf{Property} & \textbf{Print (\filebox{target/print.pdf})} & \textbf{Online (\filebox{target/online.pdf})} \\
+    \midrule
+    Page symmetry & Two-sided (\texttt{twoside=true}, 6\,mm binding offset) & One-sided (\texttt{twoside=false}) \\
+    Chapter openings & Start on recto (odd) pages (\texttt{open=right}) & Start on any page (\texttt{open=any}) \\
+    Front \& back covers & Omitted (printed and bound separately) & Embedded full-bleed via \package{pdfpages} \\
+    Running headers & Alternating verso/recto chapter \& section marks & Consistent inner mark and outer page number \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Run \verb|./build.sh| to compile both editions and collect all release artifacts into \dirbox{target/}.
+
+\section{Kaobook-inspired wide-margin layout}
+\label{sec:kaobook-layout}
+
+During the main body of the journal, the page uses a 112\,mm text column paired with a 48\,mm outer margin separated by a 7\,mm gutter.\kaomarginnote{Unnumbered margin notes can be placed anywhere with \texttt{\textbackslash kaomarginnote}.}
+This layout supports several scholarly devices:
+\begin{itemize}
+  \item \textbf{Sidenotes and margin citations:} Numbered \custommacro{\sidenote} annotations and \custommacro{\sidecite} bibliographic callouts keep commentary adjacent to the relevant prose without interrupting reading flow.\sidenote{Sidenotes are numbered continuously and typeset in 8\,pt ragged-right Palatino.}
+  \item \textbf{Margin figures and tables:} Compact illustrations fit naturally in the outer column via \texttt{marginfigure} and \texttt{margintable}.
+  \item \textbf{Per-chapter margin TOC:} Calling \custommacro{\margintoc} right after \macro{\chapter} renders a local section index in the margin via \package{etoc}.
+  \item \textbf{Full-width spans:} Wide tables, figures, and diagrams can span both columns using \texttt{figure*}, \texttt{table*}, or the \texttt{fullwidth} environment, while \custommacro{\pagelayout} switches entire sections between \texttt{wide} and \texttt{margin} grids.
+\end{itemize}
+
+\section{Theorems, callouts, and cross-references}
+\label{sec:theorems-and-callouts}
+
+Major mathematical statements (\texttt{theorem}, \texttt{lemma}, \texttt{proposition}, \texttt{corollary}) and definitions (\texttt{definition}) use understated left-accented tinted frames via \package{keytheorems} and \package{tcolorbox}, while examples and remarks remain unboxed for visual contrast.
+
+\begin{theorem}[Spectral Stability]
+\label{thm:spectral-stability}
+  Every well-structured monograph journal preserves its typographic rhythm across both print and digital editions.
+\end{theorem}
+
+\begin{proof}
+  By construction, both editions share the 167\,mm horizontal grid (\macro{\textwidth} plus \macro{\marginparsep} and \macro{\marginparwidth}), so line lengths and float widths remain invariant.
+\end{proof}
+
+\begin{definition}
+\label{def:editorial-callout}
+  An \emph{editorial callout} is a breakable \texttt{kaobox} environment used to highlight checklists, migration prompts, or key takeaways.
+\end{definition}
+
+\begin{remark}
+  Cross-references such as \Cref{thm:spectral-stability} and \cref{def:editorial-callout} are handled automatically by \package{zref-clever}.
+\end{remark}
+
+\section{Cover design, CI, and synchronization}
+\label{sec:cover-ci-sync}
+
+Covers are designed in Inkscape under \dirbox{resources/}.
+Export \filebox{.svg} sources to 512\,DPI \filebox{.png} assets using \custommacro{./resources/export.sh} before committing, since GitHub Actions does not run Inkscape.
+Pushing to \texttt{main} triggers \filebox{.github/workflows/ci.yml}, which runs \filebox{./build.sh} and publishes \dirbox{target/} to GitHub Pages at \url{\docpublisherwebsite/<repo-name>}.
+
+To pull upstream template improvements into an existing issue repository without overwriting your manuscript, use \texttt{sync-template}.\sidenote{See \url{https://github.com/XXCC-Unicorn-Press/sync-template}.}
+The \filebox{.syncignore} file protects the following user paths during synchronization:
+\begin{itemize}
+  \item \dirbox{content/} and \dirbox{figures/}
+  \item \filebox{preamble/meta.tex}, \filebox{preamble/custom.tex}, and \filebox{references.bib}
+\end{itemize}

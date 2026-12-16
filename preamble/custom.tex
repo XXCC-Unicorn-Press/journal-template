@@ -1,0 +1,37 @@
+%% Custom documentation helpers for the template manual.
+%% Users can replace this file with their own custom macros.
+\tcbuselibrary{listings}
+
+\tcbset{
+  docpill/.style={
+    nobeforeafter,
+    box align=base,
+    boxsep=0em,
+    before upper={\vphantom{]}},
+    left=0.2em,
+    right=0.2em,
+    top=0.2ex,
+    bottom=0.15ex,
+    arc=0.15em,
+    rounded corners=all,
+    boxrule=0.3pt,
+    fontupper=\ttfamily\small,
+  },
+  filebox/.style={docpill, colframe=black!35, colback=black!3},
+  dirbox/.style={docpill, colframe=LinkColor!45, colback=LinkColor!6},
+  macrobox/.style={docpill, colframe=black!25, colback=black!2},
+  custommacrobox/.style={docpill, colframe=CiteColor!45, colback=CiteColor!6},
+  packagebox/.style={docpill, colframe=UrlColor!45, colback=UrlColor!6},
+}
+
+\NewTCBox{\filebox}{!O{}}{filebox,#1}
+\NewTCBox{\dirbox}{!O{}}{dirbox,#1}
+\NewTCBox{\macrobox}{!O{}}{macrobox,#1}
+\NewTCBox{\custommacrobox}{!O{}}{custommacrobox,#1}
+\NewTCBox{\packagebox}{!O{}}{packagebox,#1}
+
+\NewDocumentCommand{\package}{m}{%
+  \href{https://ctan.org/pkg/#1}{\packagebox{#1}}%
+}
+\NewDocumentCommand{\macro}{O{} v}{\macrobox[#1]{#2}}
+\NewDocumentCommand{\custommacro}{O{} v}{\custommacrobox[#1]{#2}}

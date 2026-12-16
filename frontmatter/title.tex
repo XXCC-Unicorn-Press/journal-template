@@ -1,43 +1,77 @@
-\cleardoublepage
-
 \begin{titlepage}
-    \centering
-    
-    % --- title ---
-    \begin{minipage}[c]{0.95\textwidth}
-        \setstretch{1.25}
-        \Huge\bfseries\sffamily
-        \centering
-        \doctitle
-    \end{minipage}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0pt}
 
-    % --- author ---
-    \vspace{1cm}
-    {\large\scshape Written by}
-    
-    {\Large\bfseries \docauthor}
+  %% Top masthead bar
+  {\small\sffamily\color{LinkColor}\bfseries
+    \textls[80]{\MakeUppercase{\docjournal}}%
+    \hfill
+    \textcolor{MutedText}{%
+      Volume~\docvolume\ \textbullet\ Issue~\docissue\ \textbullet\
+      \ifdefined\docmonth\docmonth~\fi\docyear
+    }%
+  }
+  \vspace{0.45\baselineskip}
+  \noindent\textcolor{LinkColor}{\rule{\linewidth}{1.2pt}}
 
-    % --- editor ---
-    \vspace{1cm}
-    {\large\scshape Edited by}
+  \vspace{3.5\baselineskip}
 
-    {\Large\bfseries \doceditor}
+  %% Editorial title block
+  \ifdefined\docsubject
+    {\normalfont\sffamily\small\bfseries\color{LinkColor}\textls[60]{\MakeUppercase{\docsubject}}}\par
+    \vspace{0.7\baselineskip}
+  \fi
 
-    % --- logo ---
-    \vfill
-    \includegraphics[height=0.4\textheight]{logo.png}
+  {\normalfont\sffamily\bfseries\fontsize{26}{32}\selectfont\color{black!90}\raggedright\doctitle\par}
 
-    % --- journal ---
-    \vspace{1cm}
-    {\Huge\sffamily \docjournal}
+  \ifdefined\docsubtitle
+    \vspace{0.8\baselineskip}
+    {\normalfont\sffamily\large\color{MutedText}\raggedright\docsubtitle\par}
+  \fi
 
-    % --- volume and issue ---
-    \vspace{0.5cm}
-    {\Large \scshape Volume \docvolume, Issue \docissue, \docyear}
+  \vspace{2.2\baselineskip}
 
-    % --- publisher ---
-    \vspace{2.5cm}
-    {\large\scshape Published by}
+  {\normalfont\Large\bfseries\color{black!90}\docauthor\par}
+  \ifdefined\docauthoraffiliation
+    \vspace{0.3\baselineskip}
+    {\normalfont\small\color{MutedText}\docauthoraffiliation\par}
+  \fi
 
-    {\Large\bfseries \docpublisher}
+  \vspace{2\baselineskip}
+  \noindent\textcolor{RuleColor}{\rule{0.45\linewidth}{0.4pt}}
+  \vspace{1\baselineskip}
+
+  %% Metadata strip
+  {\small\color{black!80}
+    \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+      \sffamily\bfseries Editor & \doceditor \\
+      \ifdefined\docreceived
+        \sffamily\bfseries Received & \docreceived \\
+      \fi
+      \ifdefined\docaccepted
+        \sffamily\bfseries Accepted & \docaccepted \\
+      \fi
+      \ifdefined\docpublished
+        \sffamily\bfseries Published & \docpublished \\
+      \fi
+      \sffamily\bfseries DOI & \urlOrig{https://doi.org/\docdoi} \\
+    \end{tabular}\par
+  }
+
+  \vfill
+
+  %% Bottom publisher band
+  \noindent\textcolor{RuleColor}{\rule{\linewidth}{0.4pt}}
+  \vspace{0.8\baselineskip}
+
+  \noindent
+  \begin{minipage}[c]{1.8cm}
+    \includegraphics[height=1.5cm]{logo.png}
+  \end{minipage}%
+  \begin{minipage}[c]{\dimexpr\linewidth-1.8cm\relax}
+    \raggedright
+    {\sffamily\bfseries\normalsize\color{black!90}\docpublisher}\\[2pt]
+    {\footnotesize\color{MutedText}\urlOrig{\docpublisherwebsite}}\\[2pt]
+    {\footnotesize\sffamily\color{MutedText}ISSN \docissnprint\ (Print) \quad\textbullet\quad ISSN \docissnonline\ (Online)}
+  \end{minipage}
 \end{titlepage}

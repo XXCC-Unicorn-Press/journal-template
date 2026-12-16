@@ -1,38 +1,55 @@
-\begin{flushleft}
-  \small
-  \setlength{\parskip}{1em}
+\thispagestyle{empty}
+\begingroup
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0.85\baselineskip}
+  \footnotesize
+  \color{black!80}
 
-  % --- copyright notice ---
-  \textbf{\copyright\ \docyear\ \doceditor\ / \docpublisher.} \\
+  \vspace*{\fill}
+
+  %% Suggested citation
+  \noindent\textcolor{RuleColor}{\rule{\linewidth}{0.4pt}}
+  \vspace{0.2\baselineskip}
+
+  {\sffamily\bfseries\color{black!90}Suggested Citation}\\[2pt]
+  \docauthor\ (\docyear). \emph{\doctitlestring}.
+  \docjournal, \textbf{\docvolume}(\docissue), pp.~1--\pageref{LastPage}.
+  \urlOrig{https://doi.org/\docdoi}
+
+  %% Copyright and licensing
+  {\sffamily\bfseries\color{black!90}\copyright\ \docyear\ \doceditor\ / \docpublisher.}
   All rights reserved.
 
-  % --- licensing information ---
-  \textbf{Licensing Information:}
-  
-  {
-    \vspace{-0.5cm}
-    \footnotesize
-    \begin{description}
-      \item[Academic Content] The text, figures, and mathematical findings in this journal are licensed under a \textbf{Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)}. You are free to share the material, provided that you give appropriate credit to the author and editor, do not use it for commercial purposes, and do not distribute modified versions.
-      \item[Automation Framework] The LaTeX source code, macros, and automation scripts (.latexmkrc) are licensed under the \textbf{MIT License}. You are free to use and modify the framework for your own projects, provided that the original copyright notice is preserved. 
-    \end{description}
-  }
+  \begin{description}[leftmargin=0pt, labelsep=0.5em, itemsep=0.3\baselineskip, parsep=0pt]
+    \item[Academic Content] The text, figures, and mathematical findings in this journal are licensed under a \textbf{Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)}. You are free to share the material, provided that you give appropriate credit to the author and editor, do not use it for commercial purposes, and do not distribute modified versions.
+    \item[Automation Framework] The \LaTeX\ source code, macros, and build automation scripts are licensed under the \textbf{MIT License}. You are free to use and modify the framework for your own projects, provided that the original copyright notice is preserved.
+  \end{description}
 
-  % --- identifiers ---
-  \textbf{ISSN:} \texttt{\docissnprint} (Print) \\
-  \textbf{ISSN:} \texttt{\docissnonline} (Online) \\
-  \textbf{DOI:} \urlOrig{https://doi.org/10.\docdoiprefix/\docvolume.\docissue}
+  %% Standard identifiers
+  \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+    \sffamily\bfseries Print ISSN & \texttt{\docissnprint} \\
+    \sffamily\bfseries Online ISSN & \texttt{\docissnonline} \\
+    \sffamily\bfseries DOI & \urlOrig{https://doi.org/\docdoi} \\
+    \ifdefined\docmsc
+      \sffamily\bfseries MSC 2020 & \docmsc \\
+    \fi
+    \ifdefined\dockeywords
+      \sffamily\bfseries Keywords & \dockeywords \\
+    \fi
+  \end{tabular}
 
-  % -- publisher information ---
-  \textbf{Published by:} \\
-  \docpublisher \\
-  \docpublisheraddress \\
-  \urlOrig{\docpublisherwebsite} \\
+  %% Publisher imprint
+  {\sffamily\bfseries\color{black!90}Published by}\\[2pt]
+  \docpublisher\\
+  \docpublisheraddress\\
+  \urlOrig{\docpublisherwebsite}
 
-  % --- production note ---
-  \vspace{2em}
-  \textit{Production Note:} \\
-  This journal is typeset using the \LaTeX\ typesetting system. \\
-  The text body is set in 11pt Computer Modern. \\
+  %% Colophon / production note
+  \noindent\textcolor{RuleColor}{\rule{\linewidth}{0.4pt}}
+  \vspace{0.1\baselineskip}
+
+  \textit{Colophon:}
+  Typeset with \LaTeX\ using KOMA-Script (\texttt{scrbook}) in a \texttt{kaobook}-inspired wide-margin journal layout.
+  The body text is set in 11\,pt Palatino (\texttt{newpxtext}/\texttt{newpxmath}) paired with Cabin sans-serif headings and \texttt{eucal} calligraphic math.
   Printed with love and care. $\infty$
-\end{flushleft}
+\endgroup

@@ -1,69 +1,150 @@
+\usepackage[skins, breakable]{tcolorbox}
 \usepackage{keytheorems}
 
-% Create a new theorem environment that shares the counter.
-%   #1 - the name of the new environment
-%   #2 - the title of the new environment
-%   #3 - (optional) the ending symbol for the environment (defaults to empty)
-%   #4 - (optional) the cref name (defaults to \MakeLowercase{#2})
-%   #5 - (optional) the cref plural name (defaults to #4 + 's')
-%   #6 - (optional) the Cref name (defaults to #2)
-%   #7 - (optional) the Cref plural name (defaults to #6 + 's')
+%% Kaobook-inspired KOMA-Script theorem styles
+\newkeytheoremstyle{kao-theorem}{
+  headfont      = \usekomafont{disposition}\color{LinkColor},
+  notefont      = \usekomafont{disposition}\mdseries\color{black!75},
+  notebraces    = {(}{)},
+  headpunct     = {.},
+  postheadspace = 0.5em,
+  bodyfont      = \itshape,
+  tcolorbox-no-titlebar = {
+    enhanced,
+    breakable,
+    colback     = TintBg,
+    colframe    = LinkColor!65,
+    boxrule     = 0pt,
+    leftrule    = 2pt,
+    arc         = 0pt,
+    outer arc   = 0pt,
+    left        = 8pt,
+    right       = 8pt,
+    top         = 6pt,
+    bottom      = 6pt,
+    before skip = 0.8\baselineskip,
+    after skip  = 0.8\baselineskip,
+  },
+}
+
+\newkeytheoremstyle{kao-definition}{
+  headfont      = \usekomafont{disposition},
+  notefont      = \usekomafont{disposition}\mdseries\color{black!75},
+  notebraces    = {(}{)},
+  headpunct     = {.},
+  postheadspace = 0.5em,
+  bodyfont      = \normalfont,
+  tcolorbox-no-titlebar = {
+    enhanced,
+    breakable,
+    colback     = NoteBg,
+    colframe    = black!35,
+    boxrule     = 0pt,
+    leftrule    = 1.5pt,
+    arc         = 0pt,
+    outer arc   = 0pt,
+    left        = 8pt,
+    right       = 8pt,
+    top         = 5pt,
+    bottom      = 5pt,
+    before skip = 0.75\baselineskip,
+    after skip  = 0.75\baselineskip,
+  },
+}
+
+\newkeytheoremstyle{kao-remark}{
+  headfont      = \usekomafont{disposition},
+  notefont      = \usekomafont{disposition}\mdseries,
+  notebraces    = {(}{)},
+  headpunct     = {.},
+  postheadspace = 0.5em,
+  bodyfont      = \normalfont,
+  spaceabove    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
+  spacebelow    = 0.8\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip,
+}
+
+%% Create a theorem environment (numbered per chapter, sharing the theorem counter)
+%%   #1 - environment name
+%%   #2 - display title
+%%   #3 - (optional) ending QED symbol (default: empty)
+%%   #4 - (optional) singular lowercase reference name (default: \MakeLowercase{#2})
+%%   #5 - (optional) plural lowercase reference name (default: #4s)
+%%   #6 - (optional) singular capitalized reference name (default: #2)
+%%   #7 - (optional) plural capitalized reference name (default: #6s)
 \NewDocumentCommand{\newtheoremalias}{m m O{} O{\MakeLowercase{#2}} O{#4s} O{#2} O{#6s}}{%
-  \newkeytheorem{#1}[
-    sibling=table,
-    title={#2},
-    qed={#3} 
-  ]
+  \ifcsname c@theorem\endcsname
+    \newkeytheorem{#1}[
+      sibling = theorem,
+      title   = {#2},
+      qed     = {#3},
+    ]%
+  \else
+    \newkeytheorem{#1}[
+      parent = chapter,
+      title  = {#2},
+      qed    = {#3},
+    ]%
+  \fi
   \newkeytheorem{#1*}[
-    title={#2},
-    numbered=no,
-  ]
+    title    = {#2},
+    numbered = no,
+    qed      = {#3},
+  ]%
   \zcRefTypeSetup{#1}{
     name-sg = {#4},
     name-pl = {#5},
     Name-sg = {#6},
     Name-pl = {#7},
-  }
+  }%
 }
 
-%% Theorem styles.
-\newtheoremstyle{sans-plain}
-  {\topsep}
-  {\topsep}
-  {\itshape}
-  {}
-  {\sffamily\bfseries}
-  {.}
-  {.5em}
-  {}
-\newtheoremstyle{sans-definition}
-  {\topsep}
-  {\topsep}
-  {\normalfont}
-  {}
-  {\sffamily\bfseries}
-  {.}
-  {.5em}
-  {}
-
-%% Theorem environments.
-\theoremstyle{sans-plain}
+%% Standard academic theorem environments
+\theoremstyle{kao-theorem}
 \newtheoremalias{theorem}{Theorem}
 \newtheoremalias{lemma}{Lemma}
 \newtheoremalias{proposition}{Proposition}
 \newtheoremalias{corollary}{Corollary}[][corollary][corollaries][Corollary][Corollaries]
 
-\theoremstyle{sans-definition}
+\theoremstyle{kao-definition}
 \newtheoremalias{definition}{Definition}
+
+\theoremstyle{kao-remark}
 \newtheoremalias{example}{Example}
 \newtheoremalias{remark}{Remark}[$\lrcorner$]
 \newtheoremalias{question}{Question}
 \newtheoremalias{acknowledgement}{Acknowledgement}
 
-% todo notes
+%% Align proof heading with KOMA-Script disposition font
+\patchcmd{\proof}{\itshape}{\usekomafont{disposition}\mdseries\itshape}{}{}
+
+%% Breakable editorial callout box (titled or untitled)
+\newtcolorbox{kaobox}[1][]{
+  enhanced,
+  breakable,
+  colback     = TintBg,
+  colframe    = LinkColor!55,
+  coltitle    = LinkColor,
+  fonttitle   = \usekomafont{disposition},
+  attach title to upper = {\par\vspace{0.25\baselineskip}},
+  title       = {#1},
+  boxrule     = 0.5pt,
+  arc         = 2pt,
+  left        = 9pt,
+  right       = 9pt,
+  top         = 7pt,
+  bottom      = 7pt,
+  before skip = 0.8\baselineskip,
+  after skip  = 0.8\baselineskip,
+}
+
+%% Editorial TODO note (margin note in margin layout, inline callout in wide layout)
 \newcommand{\todo}[1]{%
   \PackageWarning{TODO}{#1}%
-  \vskip0.5em%
-  \noindent\textcolor{red}{\textbf{TODO.}~#1}%
-  \vskip0.5em%
+  \ifkaowidelayout
+    \par\addvspace{0.4\baselineskip}%
+    \noindent\textcolor{red!70!black}{\textsf{\textbf{TODO.}}~#1}%
+    \par\addvspace{0.4\baselineskip}%
+  \else
+    \kaomarginnote{\textcolor{red!70!black}{\textsf{\textbf{TODO.}}~#1}}%
+  \fi
 }
