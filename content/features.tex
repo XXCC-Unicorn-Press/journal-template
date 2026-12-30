@@ -13,7 +13,7 @@ This template provides an out-of-the-box workflow for transforming a standalone 
 
 \texttt{journal-template} shares its modular preamble architecture with \cite{article-template}, built on KOMA-Script (\texttt{scrbook} and \texttt{scrartcl}, respectively)~\cite{koma-script}:
 \begin{itemize}
-  \item Identical typography: 11\,pt Palatino (\package{newpxtext}/\package{newpxmath}), humanist sans-serif headings (\package{cabin}), \package{eucal} calligraphic math, and \package{microtype} optical margin protrusion.
+  \item Identical typography: 11\,pt MLModern (\package{mlmodern}), humanist sans-serif headings (\package{lato}), \package{eucal} calligraphic math, and \package{microtype} optical margin protrusion.
   \item Shared modules in \dirbox{preamble/}: \filebox{math.tex}, \filebox{enumitem.tex}, \filebox{floats.tex}, \filebox{citation.tex}, \filebox{reference.tex}, \filebox{envs.tex}, \filebox{font.tex}, and \filebox{tikz.tex} (with \package{memoize} diagram caching).
   \item Identical macro interface: \custommacro{\cref}/\custommacro{\Cref} via \package{zref-clever}, \custommacro{\DeclareOps}/\custommacro{\quotient} math helpers, and \package{biblatex} + \texttt{biber} citations.
 \end{itemize}
@@ -48,7 +48,7 @@ Run \verb|./build.sh| to compile both editions and collect all release artifacts
 During the main body of the journal, the page uses a 112\,mm text column paired with a 48\,mm outer margin separated by a 7\,mm gutter.\kaomarginnote{Unnumbered margin notes can be placed anywhere with \texttt{\textbackslash kaomarginnote}.}
 This layout supports several scholarly devices:
 \begin{itemize}
-  \item \textbf{Sidenotes and margin citations:} Numbered \custommacro{\sidenote} annotations and \custommacro{\sidecite} bibliographic callouts keep commentary adjacent to the relevant prose without interrupting reading flow.\sidenote{Sidenotes are numbered continuously and typeset in 8\,pt ragged-right Palatino.}
+  \item \textbf{Sidenotes and margin citations:} Numbered \custommacro{\sidenote} annotations and \custommacro{\sidecite} bibliographic callouts keep commentary adjacent to the relevant prose without interrupting reading flow.\sidenote{Sidenotes are numbered continuously and typeset in 8\,pt ragged-right MLModern.}
   \item \textbf{Margin figures and tables:} Compact illustrations fit naturally in the outer column via \texttt{marginfigure} and \texttt{margintable}.
   \item \textbf{Per-chapter margin TOC:} Calling \custommacro{\margintoc} right after \macro{\chapter} renders a local section index in the margin via \package{etoc}.
   \item \textbf{Full-width spans:} Wide tables, figures, and diagrams can span both columns using \texttt{figure*}, \texttt{table*}, or the \texttt{fullwidth} environment, while \custommacro{\pagelayout} switches entire sections between \texttt{wide} and \texttt{margin} grids.
